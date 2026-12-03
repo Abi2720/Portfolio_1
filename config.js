@@ -1,4 +1,4 @@
 window.CFG = {
-  url: "https://pmbkbdannuawzukyqdxz.supabase.co",
-  key: "sb_publishable_lBmKeOwfGOQUFfFdPi6StA_56mFHiK3"
+  url: "https://tojyeshhewawznknnlsz.supabase.co",
+  key: "PASTE_YOUR_ANON_PUBLIC_KEY_FROM_INDIRAN_PROJECT_HERE"
 };
