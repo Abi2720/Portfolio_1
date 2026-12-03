@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Rajdhani:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("theme")||"comic")}catch(e){}</script>
+<style>
+:root,html[data-theme=comic]{--bg:#f6efdc;--panel:#ffffff;--ink:#111111;--muted:#3f3f46;--red:#e23b2e;--gold:#ffd400;--link:#c4281c;--glow:255,212,0;--line:#111;--dot:transparent;--bw:3px;--bc:#111;--sh:6px 6px 0 #111;--shh:9px 9px 0 #e23b2e;--shb:3px 3px 0 #111;--shbh:5px 5px 0 #111;--rad:2px;--cs:5px 5px 0 #111;--csh:8px 8px 0 #e23b2e;--hs:4px 4px 0 #ffd400,7px 7px 0 #111;--fh:Bangers,Impact,sans-serif;--fxc:#e23b2e;--page:radial-gradient(rgba(226,59,46,.2) 1.4px,transparent 1.7px) 0 0/12px 12px,#f6efdc;--a0:linear-gradient(160deg,#e23b2e,#4a0d0a);--a1:linear-gradient(160deg,#ffd400,#6b4a00);--a2:linear-gradient(160deg,#2c63d8,#0d1f4d)}
+html[data-theme=panther]{--bg:#07050d;--panel:#120d1f;--ink:#ece8f7;--muted:#a79fc2;--red:#8b4dff;--gold:#c9ced8;--link:#b994ff;--glow:139,77,255;--line:#2a2145;--dot:rgba(139,77,255,.07);--bw:1px;--bc:rgba(139,77,255,.55);--sh:0 0 22px rgba(139,77,255,.18);--shh:0 0 34px rgba(139,77,255,.4);--shb:0 0 12px rgba(139,77,255,.35);--shbh:0 0 20px rgba(139,77,255,.6);--rad:8px;--cs:0 0 28px rgba(139,77,255,.4);--csh:0 0 50px rgba(185,148,255,.7);--hs:0 0 30px rgba(139,77,255,.7);--fh:Rajdhani,Impact,sans-serif;--fxc:#9d63ff;--page:radial-gradient(ellipse at 50% -10%,#1a0f33 0,#07050d 55%);--a0:linear-gradient(160deg,#8b4dff,#140a2b);--a1:linear-gradient(160deg,#c9ced8,#2b2342);--a2:linear-gradient(160deg,#4b2c9e,#07050d)}
+html[data-theme=doom]{--bg:#07090a;--panel:#101614;--ink:#d8e0dc;--muted:#8fa09a;--red:#3d9a6a;--gold:#c9a24a;--link:#58b98a;--glow:61,154,106;--line:#27302c;--dot:rgba(120,160,140,.05);--bw:2px;--bc:#46524d;--sh:5px 5px 0 #0b100e;--shh:7px 7px 0 #1e2a25;--shb:3px 3px 0 #000;--shbh:4px 4px 0 #000;--rad:3px;--cs:0 0 22px rgba(61,154,106,.3);--csh:0 0 40px rgba(201,162,74,.55);--hs:0 0 18px rgba(61,154,106,.4),3px 3px 0 #000;--fh:Anton,Impact,sans-serif;--fxc:#e0a93b;--page:radial-gradient(ellipse at 50% -10%,#10201a 0,#07090a 55%);--a0:linear-gradient(160deg,#3d9a6a,#0a140f);--a1:linear-gradient(160deg,#c9a24a,#2a1d05);--a2:linear-gradient(160deg,#58666a,#0a0d0e)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 Barlow,system-ui,sans-serif;padding:1.25rem}
+h1,h2{font-family:var(--fh);font-weight:400;letter-spacing:.03em;text-transform:uppercase;margin:0 0 .8rem}
+h2{margin-top:2rem;border-bottom:4px solid var(--red);display:inline-block}
+a{color:var(--link)}main{max-width:980px;margin:0 auto}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+.t,.box{background:var(--panel);border:var(--bw) solid var(--bc);box-shadow:var(--shbh);padding:.8rem 1rem}
+.t b{display:block;font:400 2.2rem var(--fh);color:var(--link)}.t span{color:var(--muted);font-size:.9rem}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:.4rem .5rem;border-bottom:1px solid #333}
+.chart{display:flex;align-items:flex-end;gap:3px;height:120px}.chart i{flex:1;background:var(--red);min-height:2px}
+.msg{border-top:1px solid #333;padding:.7rem 0}.msg.new{border-left:4px solid var(--gold);padding-left:.7rem}
+button{font:600 .85rem Barlow,sans-serif;background:var(--gold);border:2px solid #111;padding:.2rem .7rem;cursor:pointer;margin-right:.4rem}
+input{font:inherit;padding:.5rem;margin:.3rem .3rem .3rem 0;background:var(--bg);color:var(--ink);border:var(--bw) solid var(--bc)}
+.t,.box,button,input{border-radius:var(--rad)}#tsel{float:right;background:var(--panel);color:var(--ink);border:var(--bw) solid var(--bc);padding:.3rem .5rem;font:600 .8rem Barlow,sans-serif;border-radius:var(--rad)}@media (max-width:600px){body{padding:.8rem}.tiles{grid-template-columns:repeat(2,1fr)}table{font-size:.85rem}}
+</style>
+</head>
+<body>
+<main id="m"><select id="tsel" aria-label="Theme"><option value="comic">Comic Book</option><option value="panther">Black Panther</option><option value="doom">Doomsday</option></select><h1>Admin dashboard</h1><p><a href="index.html">← Back to site</a></p><div id="c">Loading…</div></main>
+<script>(function(){var s=document.getElementById("tsel");s.value=document.documentElement.getAttribute("data-theme");s.onchange=function(){localStorage.setItem("theme",s.value);document.documentElement.setAttribute("data-theme",s.value)}})()</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+(async function(){
+var C=window.CFG||{},c=document.getElementById("c");
+if(!C.url||C.url.indexOf("http")!==0){c.textContent="Add your Supabase keys in config.js first.";return}
+var sb=supabase.createClient(C.url,C.key),s=(await sb.auth.getSession()).data.session;
+if(!s){c.innerHTML='<p>Log in as admin:</p><input id="e" type="email" placeholder="Email"><input id="p" type="password" placeholder="Password"><button id="go">Log in</button> <small id="er"></small>';
+ document.getElementById("go").onclick=async function(){var r=await sb.auth.signInWithPassword({email:e.value,password:p.value});if(r.error)er.textContent="Login failed";else location.reload()};return}
+var ev=(await sb.from("events").select("kind,label,visitor,created_at").limit(20000)).data||[],
+ ms=(await sb.from("messages").select("*").order("created_at",{ascending:false}).limit(500)).data;
+if(ms===null){c.textContent="Not allowed. Log in with the admin email.";return}
+function esc(t){var d=document.createElement("div");d.textContent=t==null?"":t;return d.innerHTML}
+var now=Date.now(),day=864e5,vs=ev.filter(function(x){return x.kind==="visit"}),u={};vs.forEach(function(x){u[x.visitor]=1});
+function since(d){return vs.filter(function(x){return now-new Date(x.created_at)<d*day}).length}
+function cnt(k,l){return ev.filter(function(x){return x.kind===k&&x.label===l}).length}
+var h='<div class="tiles">';
+[["Total visits",vs.length],["Unique visitors",Object.keys(u).length],["Today",since(1)],["This week",since(7)],["Messages",ms.length],["Unread",ms.filter(function(x){return !x.read}).length]].forEach(function(t){h+='<div class="t"><b>'+t[1]+'</b><span>'+t[0]+'</span></div>'});
+h+='</div><h2>Visits, last 30 days</h2><div class="box"><div class="chart">';
+var days=[],mx=1;for(var i=29;i>=0;i--){var n=vs.filter(function(x){var a=Math.floor((now-new Date(x.created_at))/day);return a===i}).length;days.push(n);mx=Math.max(mx,n)}
+days.forEach(function(n){h+='<i title="'+n+'" style="height:'+(n/mx*100)+'%"></i>'});
+h+='</div></div><h2>Link clicks</h2><div class="tiles">';
+[["linkedin","LinkedIn"],["github","GitHub"],["naukri","Naukri"],["email","Email"],["phone","Phone"],["resume","Résumé"]].forEach(function(l){h+='<div class="t"><b>'+cnt("click",l[0])+'</b><span>'+l[1]+'</span></div>'});
+h+='</div><h2>Projects and certificates</h2><div class="box"><table><tr><th>Project</th><th>Opens</th><th>GitHub clicks</th></tr>';
+var names={};ev.forEach(function(x){if(x.kind==="open")names[x.label]=1;if(x.kind==="click"&&(x.label||"").indexOf("gh:")===0)names[x.label.slice(3)]=1});
+Object.keys(names).forEach(function(n){h+='<tr><td>'+esc(n)+'</td><td>'+cnt("open",n)+'</td><td>'+cnt("click","gh:"+n)+'</td></tr>'});
+h+='</table></div><h2>Messages</h2><div class="box" id="ml">';
+ms.forEach(function(m){h+='<div class="msg'+(m.read?'':' new')+'"><b>'+esc(m.name)+'</b> · <a href="mailto:'+esc(m.email)+'">'+esc(m.email)+'</a> · <small>'+new Date(m.created_at).toLocaleString()+'</small><p>'+esc(m.body)+'</p><button data-r="'+m.id+'">'+(m.read?'Mark unread':'Mark read')+'</button><button data-d="'+m.id+'">Delete</button></div>'});
+if(!ms.length)h+="No messages yet.";
+c.innerHTML=h+'</div>';
+document.getElementById("ml").onclick=async function(e){var r=e.target.getAttribute("data-r"),d=e.target.getAttribute("data-d");
+ if(r){var m=ms.find(function(x){return x.id==r});await sb.from("messages").update({read:!m.read}).eq("id",r);location.reload()}
+ if(d&&confirm("Delete this message?")){await sb.from("messages").delete().eq("id",d);location.reload()}};
+})();
+</script>
+</body>
+</html>
